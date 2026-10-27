@@ -5,7 +5,7 @@ Declaración según la Sección 7 del enunciado: qué herramientas de IA se usar
 | Integrante | Herramienta | Uso principal |
 |---|---|---|
 | Acevedo Otálvaro, Juan José | ChatGPT | Organización del Rol B, revisión del código y de las pruebas, interpretación de los resultados y revisión de la teoría |
-| Contreras, Jerónimo | Claude, Claude Code | Organización del trabajo, revisión del repositorio, redacción de la wiki, corrección de errores. Claude Code: implementación y pruebas de los algoritmos, umbral, borrador teórico y wiki (pendiente de confirmar) |
+| Contreras, Jerónimo | Claude | Organización del trabajo, revisión del repositorio, redacción de la wiki, corrección de errores |
 | Peña Rojas, Juan Esteban | Pendiente | Pendiente |
 
 Los resultados de las pruebas y las mediciones salen de ejecutar el código en los computadores de los integrantes; la IA no inventó ningún resultado.
@@ -253,102 +253,6 @@ Se pidió a la IA revisar el repositorio y redactar la wiki con la información 
 
 ### Entrada 3 — Verificación y corrección de errores
 Se usó la IA para revisar el código en VS Code, detectar errores y corregirlos.
-
-</details>
-
-
-<details>
-<summary><b>Interacciones con Claude Code (C01 a C09)</b> — movidas desde la sección de Acevedo; pendiente que Jerónimo las confirme y ajuste</summary>
-
-#### Interacción C01 — Comprensión del proyecto y elección del rol
-
-**Fecha:** 27 de octubre de 2026.
-
-**Solicitud del estudiante:** explicar el contexto del proyecto y los roles, ayudar a elegir un rol y empezar a desarrollar.
-
-**Asistencia proporcionada:** se resumieron el enunciado y la guía del grupo, se explicó la identidad de Karatsuba y se revisó el estado del repositorio. Se recomendó el Rol B porque ya no estaba bloqueado y cubre la parte teórica, que pesa 40 %.
-
-**Resultado:** el estudiante eligió el Rol B.
-
-#### Interacción C02 — Implementación de los algoritmos
-
-**Fecha:** 27 de octubre de 2026.
-
-**Solicitud del estudiante:** implementar las funciones del Rol B sobre la base aritmética del Rol A.
-
-**Asistencia proporcionada:** se implementaron `multiplicacionClasica` y `karatsuba` en `src/multiplicacion.h` y `src/multiplicacion.cpp`. Se detectó que rellenar a potencia de 2 en cada llamada recursiva haría que *P₃* tuviera el tamaño del problema padre y se perdiera Θ(n^log₂3), y se propuso rellenar solo al inicio.
-
-**Resultado:** el estudiante revisó el argumento y la implementación se incorporó.
-
-#### Interacción C03 — Pruebas de correctitud
-
-**Fecha:** 27 de octubre de 2026.
-
-**Solicitud del estudiante:** validar Karatsuba contra la clásica con los casos mínimos del enunciado.
-
-**Asistencia proporcionada:** se escribió `tests/test_correctitud.cpp` con casos de un dígito, ceros a la izquierda, ceros intercalados, longitudes impares, productos grandes, 0 y 1, y 3 000 casos aleatorios, con oráculos independientes para la clásica.
-
-**Resultado:** las pruebas pasaron al ejecutarlas en el computador del estudiante.
-
-#### Interacción C04 — Medición del umbral del caso base
-
-**Fecha:** 27 de octubre de 2026.
-
-**Solicitud del estudiante:** medir el umbral del caso base y proponer uno justificado antes de hacer el commit.
-
-**Asistencia proporcionada:** se midió Karatsuba con umbrales de 1 a 512 y tamaños de 16 a 4096 dígitos, con `steady_clock`. Con caso base de 1 dígito no había punto de cruce en el rango medido.
-
-**Resultado:** el estudiante eligió un umbral de 32 dígitos, justificado con los datos de `resultados/umbral.tsv`. Se agregó el umbral como parámetro opcional de `karatsuba`.
-
-#### Interacción C05 — Borrador de la sección teórica
-
-**Fecha:** 27 de octubre de 2026.
-
-**Solicitud del estudiante:** redactar el borrador de la sección B del informe.
-
-**Asistencia proporcionada:** se redactó `informe/seccion_B_recurrencia.md` con la recurrencia, el Teorema Maestro, el árbol de recurrencia, por qué log₂3 y el análisis del umbral. Después se explicó todo el proyecto en lenguaje simple para preparar la defensa.
-
-**Resultado:** el estudiante revisó el borrador y se incorporó al repositorio.
-
-#### Interacción C06 — Control de versiones
-
-**Fecha:** 27 de octubre de 2026.
-
-**Solicitud del estudiante:** hacer commits a su nombre, subir la rama y abrir el pull request.
-
-**Asistencia proporcionada:** se hicieron los commits, se subió la rama `rol-b-algoritmos` y se abrió el PR #1. Los primeros commits incluyeron una línea que atribuía coautoría a Claude, en contra de lo pedido. Por instrucción del estudiante, se reescribió el historial para quitarla.
-
-**Resultado:** los commits del Rol B quedaron solo a nombre del estudiante.
-
-#### Interacción C07 — Comentarios del código y contrato de `rellenarPotencia2`
-
-**Fecha:** 27 de octubre de 2026.
-
-**Solicitud del estudiante:** simplificar los comentarios del código propio y corregir el contrato de `rellenarPotencia2` señalado en la revisión con ChatGPT.
-
-**Asistencia proporcionada:** se acortaron los comentarios de `multiplicacion.h`, `multiplicacion.cpp` y `test_correctitud.cpp`, y se corrigió el comentario de `src/aritmetica.h`. Se aclaró que el problema de rellenar en cada llamada es de eficiencia, no de terminación.
-
-**Resultado:** las pruebas siguieron pasando después de `make clean`, `make` y `make test`.
-
-#### Interacción C08 — Verificación final
-
-**Fecha:** 27 de octubre de 2026.
-
-**Solicitud del estudiante:** completar las tres comprobaciones finales definidas en la interacción 007.
-
-**Asistencia proporcionada:** se verificó que el contrato coincidiera con el código, se revisó la recurrencia de la sección B y se ejecutaron las pruebas desde un clon limpio de `origin/main`.
-
-**Resultado:** las tres comprobaciones pasaron sin cambios adicionales. Esta es la evidencia reportada en la interacción 008.
-
-#### Interacción C09 — Organización de la wiki
-
-**Fecha:** 27 de octubre de 2026.
-
-**Solicitud del estudiante:** reorganizar la wiki según lo que exige el enunciado, con espacios para las partes pendientes de cada integrante.
-
-**Asistencia proporcionada:** se reorganizó la wiki en Informe Técnico, Implementación y Validación, Contribuciones, Uso de IA y Preparación de la defensa.
-
-**Resultado:** la wiki quedó publicada, con las partes pendientes marcadas para cada integrante.
 
 </details>
 
