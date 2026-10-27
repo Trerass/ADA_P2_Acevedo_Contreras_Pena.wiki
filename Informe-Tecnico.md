@@ -288,8 +288,8 @@ Como *n₀* es constante, solo cambia la constante. La sección 7 lo confirma: c
 
 | Integrante | Herramienta | Para qué |
 |---|---|---|
-| Acevedo Otálvaro, Juan José | Claude Code; ChatGPT | Claude Code: entender el enunciado, implementar y probar `multiplicacionClasica` y `karatsuba`, medir el umbral, redactar el borrador teórico y organizar la wiki. ChatGPT: revisión independiente del código, las pruebas y la justificación teórica. |
-| Contreras, Jerónimo | Claude | Entender el enunciado y organizar el trabajo del grupo; revisar el repositorio; redactar la wiki; verificar y corregir errores. |
+| Acevedo Otálvaro, Juan José | ChatGPT | Revisión del código, las pruebas y la justificación teórica del Rol B; interpretación de los resultados de las pruebas. |
+| Contreras, Jerónimo | Claude; Claude Code | Entender el enunciado y organizar el trabajo del grupo; revisar el repositorio; redactar la wiki; verificar y corregir errores. Claude Code: implementar y probar `multiplicacionClasica` y `karatsuba`, medir el umbral, redactar el borrador teórico y organizar la wiki (pendiente de confirmar). |
 | Peña Rojas, Juan Esteban | Pendiente | Pendiente |
 
 Los resultados de las pruebas y las mediciones salen de ejecutar el código en los computadores de los integrantes; la IA no inventó ningún resultado. Cada integrante puede explicar el código y el informe. Detalle completo en **[Uso de Inteligencia Artificial](Uso-de-Inteligencia-Artificial)**.
