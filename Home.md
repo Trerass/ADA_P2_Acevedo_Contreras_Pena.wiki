@@ -1,9 +1,10 @@
 # Práctica 2 — Multiplicación rápida de enteros: Karatsuba
 
-**Análisis y Diseño de Algoritmos · EAFIT** · Tema: Divide y Vencerás — Recurrencias y Teorema Maestro
+**Análisis y Diseño de Algoritmos · EAFIT** · Divide y Vencerás — Recurrencias y Teorema Maestro
+
 **Entrega:** domingo 1 de noviembre, 11:59 p.m. · **Repositorio:** [ADA_P2_Acevedo_Contreras_Pena](https://github.com/Trerass/ADA_P2_Acevedo_Contreras_Pena)
 
-Implementamos en C++17 la multiplicación clásica Θ(n²) y la de Karatsuba Θ(n^log₂3 ≈ n^1.585) sobre enteros grandes guardados como dígitos en base 10. Deducimos y resolvemos la recurrencia por dos métodos y medimos desde qué tamaño Karatsuba es más rápida.
+Implementamos en C++17 la multiplicación clásica Θ(n²) y la de Karatsuba Θ(n<sup>log₂3</sup> ≈ n<sup>1.585</sup>) sobre enteros grandes guardados como dígitos en base 10. Deducimos y resolvemos la recurrencia por dos métodos y medimos desde qué tamaño Karatsuba es más rápida.
 
 ---
 
