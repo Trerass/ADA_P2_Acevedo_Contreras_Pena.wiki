@@ -46,3 +46,7 @@ La IA resumió los requisitos: reglas de diseño de la Sección 3, interfaz de l
 ## Entrada 2 — Revisión del repositorio y documentación en la wiki
 
 Se pidió a la IA revisar el repositorio y redactar la wiki tomando en cuenta la información que estaba en el repositorio
+
+## Entrada 3 — Verificación y corrección de errores
+
+Se usó la IA para verificar el código en VS code para detectar y corregir errores.
