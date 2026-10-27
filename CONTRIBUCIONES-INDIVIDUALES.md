@@ -4,13 +4,13 @@ Qué hizo cada integrante, con respaldo verificable en los commits y archivos de
 
 | Integrante | Rol | Commits en `main` |
 |---|---|---|
-| Jerónimo Contreras | A — Base aritmética y repositorio | 5 |
-| Juan José Acevedo Otálvaro | B — Algoritmos y validación | 6 |
-| Juan Esteban Peña Rojas | C — Experimentación y análisis | Pendiente |
+| Jerónimo Contreras | A: base aritmética y repositorio | 5 |
+| Juan José Acevedo Otálvaro | B: algoritmos y validación | 6 |
+| Juan Esteban Peña Rojas | C: experimentación y análisis | Pendiente |
 
 ---
 
-## Jerónimo Contreras — Base aritmética y repositorio (rol A)
+## Jerónimo Contreras: base aritmética y repositorio (rol A)
 
 ### Estructura del repositorio
 - Creó las carpetas (`src/`, `tests/`, `bench/`, `resultados/`, `scripts/`, `informe/`), el `.gitignore` y el `Makefile`.
@@ -52,7 +52,7 @@ Qué hizo cada integrante, con respaldo verificable en los commits y archivos de
 
 ---
 
-## Juan José Acevedo Otálvaro — Algoritmos y validación (rol B)
+## Juan José Acevedo Otálvaro: algoritmos y validación (rol B)
 
 ### Algoritmos
 `src/multiplicacion.h` y `src/multiplicacion.cpp`:
@@ -88,7 +88,7 @@ Midió Karatsuba con umbrales de 1 a 512 y tamaños de 16 a 4096 dígitos (`stea
 
 ---
 
-## Juan Esteban Peña Rojas — Experimentación y análisis (rol C)
+## Juan Esteban Peña Rojas: experimentación y análisis (rol C)
 
 > **Pendiente (Juan Esteban Peña):** completar al terminar la parte de experimentación.
 

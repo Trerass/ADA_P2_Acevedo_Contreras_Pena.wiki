@@ -1,6 +1,6 @@
-# Práctica 2 — Multiplicación rápida de enteros: Karatsuba
+# Práctica 2: multiplicación rápida de enteros con Karatsuba
 
-**Análisis y Diseño de Algoritmos · EAFIT** · Divide y Vencerás — Recurrencias y Teorema Maestro
+**Análisis y Diseño de Algoritmos · EAFIT** · Divide y Vencerás: recurrencias y Teorema Maestro
 
 **Entrega:** domingo 1 de noviembre, 11:59 p.m. · **Repositorio:** [ADA_P2_Acevedo_Contreras_Pena](https://github.com/Trerass/ADA_P2_Acevedo_Contreras_Pena)
 
@@ -24,9 +24,9 @@ Implementamos en C++17 la multiplicación clásica Θ(n²) y la de Karatsuba Θ(
 
 | Integrante | Rol | Responsable de |
 |---|---|---|
-| Jerónimo Contreras | **A** — Base aritmética y repositorio | `aritmetica.h/.cpp`, pruebas unitarias, Makefile, README |
-| Juan José Acevedo Otálvaro | **B** — Algoritmos y validación | `multiplicacion.h/.cpp`, pruebas de correctitud, Teorema Maestro y árbol |
-| Juan Esteban Peña Rojas | **C** — Experimentación y análisis | `bench/benchmark.cpp`, `resultados/tiempos.csv`, gráfica, análisis experimental |
+| Jerónimo Contreras | A: base aritmética y repositorio | `aritmetica.h/.cpp`, pruebas unitarias, Makefile, README |
+| Juan José Acevedo Otálvaro | B: algoritmos y validación | `multiplicacion.h/.cpp`, pruebas de correctitud, Teorema Maestro y árbol |
+| Juan Esteban Peña Rojas | C: experimentación y análisis | `bench/benchmark.cpp`, `resultados/tiempos.csv`, gráfica, análisis experimental |
 
 ---
 

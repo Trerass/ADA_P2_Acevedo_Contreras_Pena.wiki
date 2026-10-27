@@ -65,13 +65,13 @@ Cuando los operandos tienen `UMBRAL_KARATSUBA = 32` dígitos o menos, se usa `mu
 |---|---|---|---|
 | `desdeString(s)` | `Numero` | `"001234"` → `{4,3,2,1}`; lanza `std::invalid_argument` si la cadena es vacía o tiene un carácter que no es dígito | Θ(n) |
 | `aString(A)` | `std::string` | Sin ceros a la izquierda; el cero es `"0"` | Θ(n) |
-| `normalizar(A)` | — | Quita los ceros del final del vector; `{}` pasa a `{0}` | O(n) |
+| `normalizar(A)` | Nada (modifica A) | Quita los ceros del final del vector; `{}` pasa a `{0}` | O(n) |
 | `comparar(A, B)` | −1, 0, 1 | Ignora los ceros a la izquierda | O(n) |
 | `sumar(A, B)` | A + B | Longitudes distintas; el resultado puede tener un dígito más | Θ(n) |
 | `restar(A, B)` | A − B | Precondición A ≥ B (`assert`) | Θ(n) |
 | `desplazar(A, k)` | A · 10^k | Inserta k ceros al inicio del vector | Θ(n + k) |
 | `partir(A, m)` | `{alta, baja}` | `baja` = los m dígitos menos significativos; no normaliza | Θ(n) |
-| `rellenarPotencia2(A, B)` | — | Ambos a la misma potencia de 2 | Θ(n) |
+| `rellenarPotencia2(A, B)` | Nada (modifica A y B) | Ambos a la misma potencia de 2 | Θ(n) |
 | `multiplicacionClasica(A, B)` | A · B | Método del colegio | Θ(n²) |
 | `karatsuba(A, B, umbral = 32)` | A · B | Recursivo, tres productos | Θ(n^log₂3) |
 
@@ -145,7 +145,7 @@ Las dos suites funcionan sin frameworks externos:
 - terminan con código distinto de 0 si algo falla;
 - usan semilla fija, así que siempre prueban los mismos casos.
 
-### 7.1 Base aritmética — `tests/test_aritmetica.cpp` (rol A)
+### 7.1 Base aritmética: `tests/test_aritmetica.cpp` (rol A)
 
 | Grupo | Qué verifica |
 |---|---|
@@ -158,7 +158,7 @@ Las dos suites funcionan sin frameworks externos:
 | Oráculo aleatorio | 20 000 casos de hasta 18 dígitos contra `unsigned long long`, usado **solo en el test** |
 | Propiedades grandes | 500 casos de hasta 600 dígitos: A + B = B + A y (A + B) − B = A |
 
-### 7.2 Karatsuba contra la clásica — `tests/test_correctitud.cpp` (rol B)
+### 7.2 Karatsuba contra la clásica: `tests/test_correctitud.cpp` (rol B)
 
 Cada caso se multiplica tres veces: con la clásica, con Karatsuba (umbral 32) y con Karatsuba puro (umbral 1). Los tres resultados deben coincidir.
 
@@ -171,7 +171,7 @@ La clásica, a su vez, se compara con un resultado calculado aparte cuando exist
 | Números de 1 dígito | Los 100 pares de 0×0 a 9×9 | Correcto |
 | Muchos ceros a la izquierda | `0000000123 × 0045`, `000 × 0000007`, 31 ceros + `1` × `0009`, 41 ceros + `99` × `000099` | Correcto |
 | Ceros intercalados | `100200300 × 4000005 = 400801701001500`, `1000000001²`, `10101010 × 1010101`, `90000009 × 70000007` | Correcto |
-| Longitudes impares antes del relleno | Las 81 combinaciones de longitudes 1–9 × 1–9; 333 × 7 dígitos; 1 × 513 dígitos | Correcto |
+| Longitudes impares antes del relleno | Las 81 combinaciones de longitudes de 1 a 9 dígitos en cada factor; 333 × 7 dígitos; 1 × 513 dígitos | Correcto |
 | Producto grande | 99…9² con 64, 255, 500 y 1024 nueves; 700 × 650 dígitos; **4096 × 4096 dígitos** | Correcto |
 | Multiplicar por 0 y por 1 | Número de 257 dígitos × 0, 0 × número, × 1, 1 × número, 0 × 0 | Correcto |
 | Aleatorias masivas | 3 000 pares con longitudes aleatorias de 1 a 300 dígitos | Correcto |

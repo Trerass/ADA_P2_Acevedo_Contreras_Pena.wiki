@@ -1,6 +1,6 @@
-# Informe Técnico — Práctica 2: Karatsuba
+# Informe Técnico: Práctica 2, algoritmo de Karatsuba
 
-> Sigue el orden que pide la Sección 6 del enunciado. Los detalles de código y las pruebas están en **[Implementación y Validación](Implementacion-y-Validacion)**, para que el informe quede en 4–5 páginas.
+> Sigue el orden que pide la Sección 6 del enunciado. Los detalles de código y las pruebas están en **[Implementación y Validación](Implementacion-y-Validacion)**, para que el informe quede en 4 a 5 páginas.
 >
 > Los bloques marcados como **Pendiente** son las partes que faltan, con el nombre de quien debe completarlas.
 
@@ -10,9 +10,9 @@
 
 | | |
 |---|---|
-| **Título** | Práctica 2 — Multiplicación rápida de enteros: algoritmo de Karatsuba |
+| **Título** | Práctica 2: multiplicación rápida de enteros con el algoritmo de Karatsuba |
 | **Curso** | Análisis y Diseño de Algoritmos, Universidad EAFIT |
-| **Tema** | Divide y Vencerás — Recurrencias y Teorema Maestro |
+| **Tema** | Divide y Vencerás: recurrencias y Teorema Maestro |
 | **Integrantes** | Acevedo Otálvaro, Juan José · Contreras, Jerónimo · Peña Rojas, Juan Esteban |
 | **Lenguaje** | C++17 |
 | **Repositorio** | [Trerass/ADA_P2_Acevedo_Contreras_Pena](https://github.com/Trerass/ADA_P2_Acevedo_Contreras_Pena) |
@@ -233,14 +233,11 @@ Con umbral 1, el caso base de 1 dígito, **no hay punto de cruce en el rango med
 
 ### 8.5 Por qué la clásica gana con números pequeños, y el umbral
 
-La complejidad asintótica describe cómo crece el costo cuando *n* tiende a infinito, y para eso ignora las constantes. Con *n* pequeño, son las constantes las que deciden:
+La complejidad asintótica describe cómo crece el costo cuando *n* tiende a infinito, y para eso ignora las constantes. Con *n* pequeño son justamente las constantes las que deciden.
 
-- **Constantes ocultas.** La clásica hace *n²* operaciones muy baratas en dos ciclos simples sobre un solo arreglo. Karatsuba hace menos multiplicaciones, pero cada nivel paga además diez operaciones lineales.
-- **Copias y asignaciones de memoria.** `partir`, `sumar`, `restar` y `desplazar` devuelven vectores nuevos. Reservar memoria en el heap cuesta mucho más que multiplicar dos dígitos.
-- **Costo de la recursión.** Cada nivel agrega llamadas a función y vectores pequeños.
-- **Localidad de caché.** La clásica recorre la memoria en orden; Karatsuba salta entre muchos vectores pequeños.
+La clásica hace *n²* operaciones muy baratas, en dos ciclos simples sobre un solo arreglo que se recorre en orden. Karatsuba hace menos multiplicaciones, pero en cada nivel paga diez operaciones lineales, y `partir`, `sumar`, `restar` y `desplazar` devuelven vectores nuevos. Reservar memoria en el heap cuesta mucho más que multiplicar dos dígitos. A eso se suman las llamadas recursivas y los saltos entre muchos vectores pequeños, que aprovechan peor la caché.
 
-Por eso el caso base delega en la clásica por debajo de un umbral. El enunciado lo permite (§3.4: "1 dígito, o del tamaño que el grupo justifique"). Tiempo por multiplicación en µs para varios umbrales *n₀* (fuente: `resultados/umbral.tsv`, Apple M4, `-O2`):
+Por eso el caso base delega en la clásica por debajo de un umbral. El enunciado lo permite en la regla 4 de la Sección 3: "números de 1 dígito, o del tamaño que el grupo justifique". Tiempo por multiplicación en µs para varios umbrales *n₀* (fuente: `resultados/umbral.tsv`, Apple M4, `-O2`):
 
 | n | Clásica | n₀ = 1 | n₀ = 8 | n₀ = 16 | **n₀ = 32** | n₀ = 64 | n₀ = 256 |
 |---|---|---|---|---|---|---|---|
