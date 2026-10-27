@@ -2,7 +2,7 @@
 
 > Sigue el orden que pide la Sección 6 del enunciado. Los detalles de código y las pruebas están en **[Implementación y Validación](Implementacion-y-Validacion)**, para que el informe quede en 4–5 páginas.
 >
-> Los bloques marcados con ⏳ son las partes que faltan, con el nombre de quien debe completarlas.
+> Los bloques marcados como **Pendiente** son las partes que faltan, con el nombre de quien debe completarlas.
 
 ---
 
@@ -186,23 +186,23 @@ La clásica se acerca a 4 = 2² y Karatsuba a 3 = 2^(log₂3). Como ejemplo, de 
 
 ### 8.1 Montaje
 
-> ⏳ **Pendiente — Juan Esteban Peña (rol C):** completar con los datos de la máquina donde se corra `bench/benchmark.cpp`.
+> **Pendiente (Juan Esteban Peña, rol C):** completar con los datos de la máquina donde se corra `bench/benchmark.cpp`.
 
 | Ítem | Valor |
 |---|---|
-| Máquina (CPU, RAM, sistema operativo) | ⏳ |
-| Compilador y versión | ⏳ |
+| Máquina (CPU, RAM, sistema operativo) | Pendiente |
+| Compilador y versión | Pendiente |
 | Banderas | `-std=c++17 -O2` |
 | Reloj | `std::chrono::steady_clock` (monótono, no lo afectan los cambios de hora del sistema) |
 | Tamaños | 2, 4, 8, …, 4096 dígitos |
-| Repeticiones | Se repite hasta que el tiempo total supere con holgura la resolución del reloj; se reporta el promedio por multiplicación ⏳ (indicar el criterio exacto) |
-| Consumo del resultado | ⏳ (por ejemplo, acumular un dígito de cada producto e imprimirlo, para que el compilador no elimine el cálculo) |
+| Repeticiones | Se repite hasta que el tiempo total supere con holgura la resolución del reloj; se reporta el promedio por multiplicación (pendiente: indicar el criterio exacto) |
+| Consumo del resultado | Pendiente. Por ejemplo, acumular un dígito de cada producto e imprimirlo, para que el compilador no elimine el cálculo |
 | Entradas | Números aleatorios de exactamente *n* dígitos, con semilla fija |
 | Umbral de Karatsuba | 32 dígitos (`UMBRAL_KARATSUBA`, sección 8.5) |
 
 ### 8.2 Tabla de tiempos
 
-> ⏳ **Pendiente — Juan Esteban Peña (rol C):** llenar desde `resultados/tiempos.csv`, generado por `bench/benchmark.cpp`. Conviene medir Karatsuba con umbral 32 y con umbral 1 (`karatsuba(A, B, 1)`).
+> **Pendiente (Juan Esteban Peña, rol C):** llenar desde `resultados/tiempos.csv`, generado por `bench/benchmark.cpp`. Conviene medir Karatsuba con umbral 32 y con umbral 1 (`karatsuba(A, B, 1)`).
 
 | n (dígitos) | Clásica (µs) | Karatsuba, umbral 32 (µs) | Karatsuba, umbral 1 (µs) | Karatsuba / Clásica |
 |---|---|---|---|---|
@@ -221,7 +221,7 @@ La clásica se acerca a 4 = 2² y Karatsuba a 3 = 2^(log₂3). Como ejemplo, de 
 
 ### 8.3 Gráfica
 
-> ⏳ **Pendiente — Juan Esteban Peña (rol C):** gráfica de tiempo contra tamaño en escala log-log, generada por `scripts/graficar.py`. En log-log las pendientes deben acercarse a 2 para la clásica y a 1.585 para Karatsuba.
+> **Pendiente (Juan Esteban Peña, rol C):** gráfica de tiempo contra tamaño en escala log-log, generada por `scripts/graficar.py`. En log-log las pendientes deben acercarse a 2 para la clásica y a 1.585 para Karatsuba.
 
 ### 8.4 Punto de cruce
 
@@ -229,7 +229,7 @@ Medición preliminar del rol B (Apple M4, Apple clang 21, `-O2`): **con umbral 3
 
 Con umbral 1, el caso base de 1 dígito, **no hay punto de cruce en el rango medido**. En n = 4096 Karatsuba sigue siendo 7.7 veces más lenta (249 868 µs contra 32 568 µs). La razón entre ambas mejora unas 4/3 veces cada vez que se duplica *n*, así que el cruce estaría varias duplicaciones después de 4096.
 
-> ⏳ **Pendiente — Juan Esteban Peña (rol C):** confirmar el punto de cruce con el benchmark formal y la máquina de la sección 8.1.
+> **Pendiente (Juan Esteban Peña, rol C):** confirmar el punto de cruce con el benchmark formal y la máquina de la sección 8.1.
 
 ### 8.5 Por qué la clásica gana con números pequeños, y el umbral
 
@@ -265,24 +265,24 @@ Por eso el caso base delega en la clásica por debajo de un umbral. El enunciado
 
 Como *n₀* es constante, solo cambia la constante. La sección 7 lo confirma: con umbral 1 y con umbral 32 la razón al duplicar *n* es ≈ 3.
 
-> ⏳ **Pendiente — Juan Esteban Peña (rol C):** contrastar la tabla de la sección 8.2 con la cota asintótica, es decir, ver si las pendientes de la gráfica se acercan a 2 y a 1.585.
+> **Pendiente (Juan Esteban Peña, rol C):** contrastar la tabla de la sección 8.2 con la cota asintótica, es decir, ver si las pendientes de la gráfica se acercan a 2 y a 1.585.
 
 ## 9. Conclusiones
 
-> ⏳ **Pendiente — todos.** Puntos sugeridos para desarrollar:
+> **Pendiente (todos).** Puntos sugeridos para desarrollar:
 > - La identidad de tres productos baja el exponente de 2 a log₂3, y los dos métodos de resolución llegan al mismo resultado por caminos distintos.
 > - Los tiempos medidos confirman las razones ≈ 4 (clásica) y ≈ 3 (Karatsuba) al duplicar *n*.
 > - La ventaja asintótica solo se ve en la práctica con un umbral bien elegido: sin él, las constantes ocultas la anulan en todo el rango medido.
-> - ⏳ Conclusión del benchmark formal (rol C).
+> - Pendiente: conclusión del benchmark formal (rol C).
 
 ## 10. Dificultades encontradas
 
-> ⏳ **Pendiente — cada integrante agrega las suyas.**
+> **Pendiente (cada integrante agrega las suyas).**
 
 - **(B) Dónde rellenar a potencia de 2.** El contrato inicial de `rellenarPotencia2` decía que había que llamarla en cada llamada recursiva. Pero *x₁ + x₀* puede tener *m + 1* dígitos, y rellenarlo de nuevo lo lleva a 2m = n: *P₃* quedaría del tamaño del padre y se perdería Θ(n^log₂3). Se decidió rellenar una sola vez, al inicio, e igualar longitudes dentro de la recursión. El comentario del contrato se corrigió.
 - **(B) Karatsuba sin umbral era más lenta en todo el rango.** Con caso base de 1 dígito no había punto de cruce hasta 4096. Hubo que medir varios umbrales para elegir uno justificado.
-- ⏳ **(A) Jerónimo Contreras:** …
-- ⏳ **(C) Juan Esteban Peña:** …
+- **(A) Jerónimo Contreras:** pendiente.
+- **(C) Juan Esteban Peña:** pendiente.
 
 ## 11. Declaración de uso de Inteligencia Artificial
 
@@ -290,6 +290,6 @@ Como *n₀* es constante, solo cambia la constante. La sección 7 lo confirma: c
 |---|---|---|
 | Acevedo Otálvaro, Juan José | Claude (Claude Code) | Entender el enunciado y los roles; implementar y probar `multiplicacionClasica` y `karatsuba`; medir el umbral; redactar el borrador de la sección teórica B y organizar la wiki. |
 | Contreras, Jerónimo | Claude | Entender el enunciado y organizar el trabajo del grupo; revisar el repositorio; redactar la wiki; verificar y corregir errores. |
-| Peña Rojas, Juan Esteban | ⏳ | ⏳ |
+| Peña Rojas, Juan Esteban | Pendiente | Pendiente |
 
 Los resultados de las pruebas y las mediciones salen de ejecutar el código en los computadores de los integrantes; la IA no inventó ningún resultado. Cada integrante puede explicar el código y el informe. Detalle completo en **[Uso de Inteligencia Artificial](Uso-de-Inteligencia-Artificial)**.

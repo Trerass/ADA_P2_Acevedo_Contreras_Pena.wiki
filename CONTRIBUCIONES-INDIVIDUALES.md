@@ -6,7 +6,7 @@ Qué hizo cada integrante, con respaldo verificable en los commits y archivos de
 |---|---|---|
 | Jerónimo Contreras | A — Base aritmética y repositorio | 5 |
 | Juan José Acevedo Otálvaro | B — Algoritmos y validación | 6 |
-| Juan Esteban Peña Rojas | C — Experimentación y análisis | ⏳ |
+| Juan Esteban Peña Rojas | C — Experimentación y análisis | Pendiente |
 
 ---
 
@@ -90,21 +90,21 @@ Midió Karatsuba con umbrales de 1 a 512 y tamaños de 16 a 4096 dígitos (`stea
 
 ## Juan Esteban Peña Rojas — Experimentación y análisis (rol C)
 
-> ⏳ **Pendiente — Juan Esteban Peña:** completar al terminar la parte de experimentación.
+> **Pendiente (Juan Esteban Peña):** completar al terminar la parte de experimentación.
 
 ### Benchmark
-⏳ `bench/benchmark.cpp`: protocolo de medición (`steady_clock`, repeticiones, consumo del resultado), tamaños 2 a 4096.
+Pendiente: `bench/benchmark.cpp`: protocolo de medición (`steady_clock`, repeticiones, consumo del resultado), tamaños 2 a 4096.
 
 ### Resultados y gráfica
-⏳ `resultados/tiempos.csv` y `scripts/graficar.py` (gráfica log-log).
+Pendiente: `resultados/tiempos.csv` y `scripts/graficar.py` (gráfica log-log).
 
 ### Informe
-⏳ Análisis experimental: montaje, tabla, gráfica, punto de cruce y comparación con la cota asintótica. Armado del documento final.
+Pendiente: análisis experimental: montaje, tabla, gráfica, punto de cruce y comparación con la cota asintótica. Armado del documento final.
 
 **Respaldo verificable:**
 
 | Commit | Descripción |
 |---|---|
-| ⏳ | ⏳ |
+| Pendiente | Pendiente |
 
-**Archivos:** ⏳
+**Archivos:** pendiente.

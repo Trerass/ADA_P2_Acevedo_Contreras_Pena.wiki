@@ -11,10 +11,10 @@ src/aritmetica.h / .cpp        (A)  sumar, restar, desplazar, partir, normalizar
 src/multiplicacion.h / .cpp    (B)  multiplicacionClasica, karatsuba
 tests/test_aritmetica.cpp      (A)  61 verificaciones
 tests/test_correctitud.cpp     (B)  6 608 verificaciones
-bench/benchmark.cpp            (C)  ⏳ pendiente
+bench/benchmark.cpp            (C)   pendiente
 resultados/umbral.tsv          (B)  medición del umbral del caso base
-resultados/tiempos.csv         (C)  ⏳ pendiente
-scripts/graficar.py            (C)  ⏳ pendiente
+resultados/tiempos.csv         (C)   pendiente
+scripts/graficar.py            (C)   pendiente
 informe/                            borradores del informe
 Makefile, README.md            (A)
 ```
@@ -168,13 +168,13 @@ La clásica, a su vez, se compara con un resultado calculado aparte cuando exist
 
 | Caso del enunciado | Casos probados | Resultado |
 |---|---|---|
-| Números de 1 dígito | Los 100 pares de 0×0 a 9×9 | ✅ |
-| Muchos ceros a la izquierda | `0000000123 × 0045`, `000 × 0000007`, 31 ceros + `1` × `0009`, 41 ceros + `99` × `000099` | ✅ |
-| Ceros intercalados | `100200300 × 4000005 = 400801701001500`, `1000000001²`, `10101010 × 1010101`, `90000009 × 70000007` | ✅ |
-| Longitudes impares antes del relleno | Las 81 combinaciones de longitudes 1–9 × 1–9; 333 × 7 dígitos; 1 × 513 dígitos | ✅ |
-| Producto grande | 99…9² con 64, 255, 500 y 1024 nueves; 700 × 650 dígitos; **4096 × 4096 dígitos** | ✅ |
-| Multiplicar por 0 y por 1 | Número de 257 dígitos × 0, 0 × número, × 1, 1 × número, 0 × 0 | ✅ |
-| Aleatorias masivas | 3 000 pares con longitudes aleatorias de 1 a 300 dígitos | ✅ |
+| Números de 1 dígito | Los 100 pares de 0×0 a 9×9 | Correcto |
+| Muchos ceros a la izquierda | `0000000123 × 0045`, `000 × 0000007`, 31 ceros + `1` × `0009`, 41 ceros + `99` × `000099` | Correcto |
+| Ceros intercalados | `100200300 × 4000005 = 400801701001500`, `1000000001²`, `10101010 × 1010101`, `90000009 × 70000007` | Correcto |
+| Longitudes impares antes del relleno | Las 81 combinaciones de longitudes 1–9 × 1–9; 333 × 7 dígitos; 1 × 513 dígitos | Correcto |
+| Producto grande | 99…9² con 64, 255, 500 y 1024 nueves; 700 × 650 dígitos; **4096 × 4096 dígitos** | Correcto |
+| Multiplicar por 0 y por 1 | Número de 257 dígitos × 0, 0 × número, × 1, 1 × número, 0 × 0 | Correcto |
+| Aleatorias masivas | 3 000 pares con longitudes aleatorias de 1 a 300 dígitos | Correcto |
 
 Los números de puros nueves obligan a llevar acarreo en todas las sumas. Así se prueba el caso en que *x₁ + x₀* tiene *m + 1* dígitos.
 
@@ -185,4 +185,4 @@ Los números de puros nueves obligan a llevar acarreo en todas las sumas. Así s
 | `test_aritmetica` | `OK (61 verificaciones)` | g++ 10.3.0 (TDM-GCC-64), Windows 11 · Apple clang 21, macOS |
 | `test_correctitud` | `OK (6608 verificaciones)` | Apple clang 21, macOS (Apple M4), desde un clon limpio de `main` |
 
-> ⏳ **Pendiente — Jerónimo o Peña:** correr `make test` en Windows con MinGW y anotar aquí el resultado de `test_correctitud`.
+> **Pendiente (Jerónimo o Peña):** correr `make test` en Windows con MinGW y anotar aquí el resultado de `test_correctitud`.

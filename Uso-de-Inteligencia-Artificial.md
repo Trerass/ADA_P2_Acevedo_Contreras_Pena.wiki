@@ -6,7 +6,7 @@ Declaración según la Sección 7 del enunciado: qué herramientas de IA se usar
 |---|---|---|
 | Acevedo Otálvaro, Juan José | Claude (Claude Code) | Implementación y pruebas de los algoritmos, medición del umbral, borrador teórico, wiki |
 | Contreras, Jerónimo | Claude | Organización del trabajo, revisión del repositorio, redacción de la wiki, corrección de errores |
-| Peña Rojas, Juan Esteban | ⏳ | ⏳ |
+| Peña Rojas, Juan Esteban | Pendiente | Pendiente |
 
 Los resultados de las pruebas y las mediciones salen de ejecutar el código en los computadores de los integrantes; la IA no inventó ningún resultado.
 
@@ -88,4 +88,4 @@ Se usó la IA para revisar el código en VS Code, detectar errores y corregirlos
 
 ## Peña — Experimentación y análisis (rol C)
 
-> ⏳ **Pendiente — Juan Esteban Peña:** indicar la herramienta y para qué se usó, con el mismo formato de registro de las secciones anteriores. Si no se usó IA, decirlo explícitamente.
+> **Pendiente (Juan Esteban Peña):** indicar la herramienta y para qué se usó, con el mismo formato de registro de las secciones anteriores. Si no se usó IA, decirlo explícitamente.
