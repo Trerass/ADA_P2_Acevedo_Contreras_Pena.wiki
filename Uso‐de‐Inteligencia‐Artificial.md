@@ -2,11 +2,11 @@
 
 Declaración según lo que exige la Sección 7 del enunciado: qué herramientas de IA se usaron y para qué. La IA se usó como apoyo al aprendizaje (aclarar conceptos, depurar, mejorar la redacción), sin sustituir el entendimiento.
 
- Integrante | Herramienta | Período |
-|---|---|---|
-| Acevedo Otálvaro, Juan José | *(completar)* | *(completar)* |
+ Integrante | Herramienta |
+|---|---|
+| Acevedo Otálvaro, Juan José | *(completar)* |
 | Contreras, Jerónimo | Claude |
-| Peña Rojas, Juan Esteban | *(completar)* | *(completar)* |
+| Peña Rojas, Juan Esteban | *(completar)* |
 
 ---
 
