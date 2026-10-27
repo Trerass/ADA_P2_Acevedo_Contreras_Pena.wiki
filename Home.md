@@ -35,15 +35,15 @@ Implementamos en C++17 la multiplicación clásica Θ(n²) y la de Karatsuba Θ(
 | Entregable (enunciado §6) | Estado | Responsable |
 |---|---|---|
 | Código C++ organizado y compilable | Listo | A, B |
-| README con compilación, ejecución y representación | Parcial: Falta describir `multiplicacion` y el umbral | A / B |
+| README con compilación, ejecución y representación | Parcial: falta describir `multiplicacion` y el umbral | A / B |
 | Validación de Karatsuba contra la clásica | Listo: 6 669 verificaciones OK | B |
 | Benchmark con `steady_clock` (2 a 4096 dígitos) | Pendiente | C |
 | Tabla de tiempos y gráfica | Pendiente | C |
 | Informe: identidad de Karatsuba | Listo | A |
 | Informe: Teorema Maestro, árbol y log₂3 | Listo | A, B |
-| Informe: análisis experimental | Parcial: Umbral medido; falta el benchmark formal | B, C |
+| Informe: análisis experimental | Parcial: umbral medido; falta el benchmark formal | B, C |
 | Informe: conclusiones y dificultades | Pendiente | Todos |
-| Declaración de uso de IA | Parcial: Falta la de Peña | Todos |
+| Declaración de uso de IA | Parcial: falta la de Peña | Todos |
 
 **Rúbrica:** teoría 40 % · correctitud 30 % · experimentación 20 % · repositorio, commits e IA 10 %. Cada integrante tiene defensa individual.
 
