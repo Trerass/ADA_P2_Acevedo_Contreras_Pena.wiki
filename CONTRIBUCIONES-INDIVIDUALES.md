@@ -15,7 +15,7 @@
 
 ## Jerónimo Contreras — Base aritmética y repositorio
 
-**5 commits** *(al 27 de octubre de 2026, autor "Trerass")*.
+**5 commits** *
 
 ### Estructura del repositorio
 
