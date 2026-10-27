@@ -1,7 +1,56 @@
-# ADA_P2_Acevedo_Contreras_Pena
+# Práctica 2 — Multiplicación rápida de enteros: Karatsuba
 
-Wiki del proyecto — Práctica 2, Análisis y Diseño de Algoritmos: multiplicación rápida de enteros con el algoritmo de Karatsuba (Divide y Vencerás, recurrencias y Teorema Maestro).
+**Análisis y Diseño de Algoritmos · EAFIT** · Tema: Divide y Vencerás — Recurrencias y Teorema Maestro
+**Entrega:** domingo 1 de noviembre, 11:59 p.m. · **Repositorio:** [ADA_P2_Acevedo_Contreras_Pena](https://github.com/Trerass/ADA_P2_Acevedo_Contreras_Pena)
 
-- **[Informe Técnico](Informe-Tecnico)** — deducción de la identidad de Karatsuba, recurrencia por Teorema Maestro y por árbol de recurrencia, implementación, validación y experimentación (Sección 6 del enunciado).
-- **[Contribuciones individuales](CONTRIBUCIONES-INDIVIDUALES)** — qué hizo cada integrante, con respaldo verificable en commits y archivos.
-- **[Uso de Inteligencia Artificial](Uso-de-Inteligencia-Artificial)** — declaración del equipo, con el detalle completo de cada integrante adentro (desplegable).
+Implementamos en C++17 la multiplicación clásica Θ(n²) y la de Karatsuba Θ(n^log₂3 ≈ n^1.585) sobre enteros grandes guardados como dígitos en base 10. Deducimos y resolvemos la recurrencia por dos métodos y medimos desde qué tamaño Karatsuba es más rápida.
+
+---
+
+## Páginas
+
+| Página | Contenido |
+|---|---|
+| 📄 **[Informe Técnico](Informe-Tecnico)** | El informe que se evalúa: identidad de Karatsuba, Teorema Maestro, árbol de recurrencia, por qué log₂3, análisis experimental, conclusiones, dificultades y declaración de IA. |
+| 🛠️ **[Implementación y Validación](Implementacion-y-Validacion)** | Representación, decisiones de diseño, interfaz, pseudocódigo, compilación y pruebas de correctitud. |
+| 👥 **[Contribuciones individuales](CONTRIBUCIONES-INDIVIDUALES)** | Qué hizo cada integrante, con sus commits y archivos. |
+| 🤖 **[Uso de Inteligencia Artificial](Uso-de-Inteligencia-Artificial)** | Declaración detallada de cada integrante. |
+| 🎯 **[Preparación de la defensa](Preparacion-Defensa)** | Preguntas probables y respuestas cortas para practicar. |
+
+---
+
+## Equipo y roles
+
+| Integrante | Rol | Responsable de |
+|---|---|---|
+| Jerónimo Contreras | **A** — Base aritmética y repositorio | `aritmetica.h/.cpp`, pruebas unitarias, Makefile, README |
+| Juan José Acevedo Otálvaro | **B** — Algoritmos y validación | `multiplicacion.h/.cpp`, pruebas de correctitud, Teorema Maestro y árbol |
+| Juan Esteban Peña Rojas | **C** — Experimentación y análisis | `bench/benchmark.cpp`, `resultados/tiempos.csv`, gráfica, análisis experimental |
+
+---
+
+## Estado de los entregables
+
+| Entregable (enunciado §6) | Estado | Responsable |
+|---|---|---|
+| Código C++ organizado y compilable | ✅ Listo | A, B |
+| README con compilación, ejecución y representación | 🟡 Falta describir `multiplicacion` y el umbral | A / B |
+| Validación de Karatsuba contra la clásica | ✅ 6 669 verificaciones OK | B |
+| Benchmark con `steady_clock` (2 a 4096 dígitos) | ⏳ Pendiente | C |
+| Tabla de tiempos y gráfica | ⏳ Pendiente | C |
+| Informe: identidad de Karatsuba | ✅ Listo | A |
+| Informe: Teorema Maestro, árbol y log₂3 | ✅ Listo | A, B |
+| Informe: análisis experimental | 🟡 Umbral medido; falta el benchmark formal | B, C |
+| Informe: conclusiones y dificultades | ⏳ Pendiente | Todos |
+| Declaración de uso de IA | 🟡 Falta la de Peña | Todos |
+
+**Rúbrica:** teoría 40 % · correctitud 30 % · experimentación 20 % · repositorio, commits e IA 10 %. Cada integrante tiene defensa individual.
+
+---
+
+## Compilar y probar
+
+```bash
+make        # Linux / macOS   (Windows: mingw32-make)
+make test   # pruebas de la aritmética y de correctitud
+```

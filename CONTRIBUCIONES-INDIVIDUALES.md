@@ -1,45 +1,42 @@
 # Contribuciones individuales
 
-**Proyecto:** `ADA_P2_Acevedo_Contreras_Pena`
+Qué hizo cada integrante, con respaldo verificable en los commits y archivos del repositorio [ADA_P2_Acevedo_Contreras_Pena](https://github.com/Trerass/ADA_P2_Acevedo_Contreras_Pena/commits/main).
 
-
----
-
-## Juan José Acevedo Otálvaro — *(rol por confirmar)*
-
-*(pendiente: implementación, validación o experimentación, según el rol asumido, con sus commits y archivos.)*
-
-**Respaldo verificable:** *(pendiente)*
+| Integrante | Rol | Commits en `main` |
+|---|---|---|
+| Jerónimo Contreras | A — Base aritmética y repositorio | 5 |
+| Juan José Acevedo Otálvaro | B — Algoritmos y validación | 6 |
+| Juan Esteban Peña Rojas | C — Experimentación y análisis | ⏳ |
 
 ---
 
-## Jerónimo Contreras — Base aritmética y repositorio
-
-**5 commits** *
+## Jerónimo Contreras — Base aritmética y repositorio (rol A)
 
 ### Estructura del repositorio
-
-Creación de la estructura de carpetas (`src/`, `tests/`, `bench/`, `resultados/`, `scripts/`, `informe/`), `.gitignore` y `Makefile`. El `Makefile` compila con `make` en Linux/macOS y con `mingw32-make` en Windows: detecta `OS=Windows_NT` y cambia la extensión de los ejecutables, el comando para borrar y la forma de invocar el programa. No define `NDEBUG`, para que los `assert` sigan activos.
+- Creó las carpetas (`src/`, `tests/`, `bench/`, `resultados/`, `scripts/`, `informe/`), el `.gitignore` y el `Makefile`.
+- El `Makefile` compila con `make` en Linux/macOS y con `mingw32-make` en Windows: detecta `OS=Windows_NT` y ajusta la extensión de los ejecutables, el comando para borrar y la forma de invocar el programa.
+- No define `NDEBUG`, para que los `assert` sigan activos.
 
 ### Interfaz y contratos
-
-`src/aritmetica.h`: definición de la representación (`std::vector<int>` little-endian, dígitos 0..9, cero = `{0}`) y de la convención de normalización. Cada función documenta sus precondiciones, sus postcondiciones y su costo. Se dejó documentado que `restar` depende del orden `restar(restar(P3, P1), P2)` que exige la Sección 3 del enunciado.
+`src/aritmetica.h` define:
+- la representación: `std::vector<int>` little-endian, dígitos 0..9, el cero es `{0}`;
+- la convención de normalización;
+- para cada función, sus precondiciones, postcondiciones y costo;
+- el orden `restar(restar(P3, P1), P2)` que exige la Sección 3 del enunciado.
 
 ### Implementación de la base aritmética
-
-`src/aritmetica.cpp`: `desdeString`, `aString`, `normalizar`, `comparar`, `sumar` (con acarreo y dígito extra), `restar` (con préstamo y precondición A ≥ B verificada con `assert`), `desplazar`, `partir` y `rellenarPotencia2`. Todas aceptan operandos de longitudes distintas y sin normalizar, como exige la Sección 3, porque x₁ + x₀ puede tener m + 1 dígitos.
+`src/aritmetica.cpp` incluye `desdeString`, `aString`, `normalizar`, `comparar`, `sumar` (con acarreo y dígito extra), `restar` (con préstamo y precondición A ≥ B verificada con `assert`), `desplazar`, `partir` y `rellenarPotencia2`. Todas aceptan operandos de longitudes distintas y sin normalizar.
 
 ### Pruebas unitarias
-
-`tests/test_aritmetica.cpp`, sin frameworks externos. Cubre:
-- casos de borde de cada función;
-- una suma de 300 dígitos verificada contra una suma por columnas independiente;
-- 20 000 casos aleatorios contra `unsigned long long`, usado solo como oráculo dentro del test;
-- 500 casos grandes (hasta 600 dígitos) que verifican A + B = B + A y (A + B) − B = A.
+`tests/test_aritmetica.cpp` (61 verificaciones) cubre:
+- los casos de borde de cada función;
+- una suma de 300 dígitos contra una suma por columnas independiente;
+- 20 000 casos aleatorios contra `unsigned long long`;
+- 500 casos grandes que verifican A + B = B + A y (A + B) − B = A.
 
 ### Documentación
-
-`README.md` con la representación, la interfaz, la compilación en Windows y Linux y la estructura del repositorio. Wiki del proyecto: Home, Informe Técnico (deducción de la identidad, Teorema Maestro y árbol de recurrencia), Uso de IA y esta página.
+- `README.md`.
+- Primera versión de la wiki: Home, Informe Técnico (identidad, Teorema Maestro y árbol), Uso de IA y esta página.
 
 **Respaldo verificable:**
 
@@ -51,10 +48,63 @@ Creación de la estructura de carpetas (`src/`, `tests/`, `bench/`, `resultados/
 | `aa5d18c` | Pruebas unitarias de la aritmética con oráculo unsigned long long |
 | `b5cf61b` | README: representación, compilación en Windows/Linux y estructura |
 
-Archivos: `src/aritmetica.h`, `src/aritmetica.cpp`, `tests/test_aritmetica.cpp`, `Makefile`, `README.md`, `.gitignore`.
+**Archivos:** `src/aritmetica.h`, `src/aritmetica.cpp`, `tests/test_aritmetica.cpp`, `Makefile`, `README.md`, `.gitignore`.
 
 ---
 
-## Juan Esteban Peña Rojas — *(rol por confirmar)*
+## Juan José Acevedo Otálvaro — Algoritmos y validación (rol B)
 
-*(pendiente: implementación, validación o experimentación, según el rol asumido, con sus commits y archivos.)*
+### Algoritmos
+`src/multiplicacion.h` y `src/multiplicacion.cpp`:
+- **`multiplicacionClasica`:** el método del colegio, Θ(n²), con acarreo por fila.
+- **`karatsuba`:** recursivo con la identidad de tres productos.
+  - El término central se calcula como `restar(restar(P3, P1), P2)`.
+  - Rellena a potencia de 2 una sola vez, al inicio, y dentro de la recursión solo iguala longitudes. Rellenar en cada llamada habría hecho que *P₃* tuviera el tamaño del padre.
+  - Caso base con umbral de 32 dígitos, con el umbral como parámetro opcional.
+
+### Medición del umbral del caso base
+Midió Karatsuba con umbrales de 1 a 512 y tamaños de 16 a 4096 dígitos (`steady_clock`, repeticiones hasta superar 200 ms por medición). De ahí eligió y justificó **32 dígitos**: con ese umbral Karatsuba supera a la clásica desde 128 dígitos y es 5.6 veces más rápida en 4096. Los datos están en `resultados/umbral.tsv`.
+
+### Validación
+`tests/test_correctitud.cpp` (6 608 verificaciones) cubre todos los casos mínimos del enunciado y los recomendados: un dígito, ceros a la izquierda, ceros intercalados, longitudes impares, productos grandes hasta 4096 × 4096 dígitos, 0 y 1, y 3 000 casos aleatorios. Compara la clásica contra un oráculo independiente y Karatsuba (umbral 32 y umbral 1) contra la clásica. También agregó el objetivo correspondiente en el `Makefile`.
+
+### Informe
+- Borrador de la sección teórica: recurrencia, Teorema Maestro, árbol de recurrencia, por qué log₂3, comprobación experimental de las razones ≈ 3 y ≈ 4, y análisis del umbral.
+- Corrección del contrato de `rellenarPotencia2` en `aritmetica.h`.
+- Reorganización de la wiki.
+
+**Respaldo verificable:**
+
+| Commit | Descripción |
+|---|---|
+| `0ecfd95` | Multiplicación clásica y Karatsuba recursivo con umbral de caso base |
+| `b51e42c` | Pruebas de correctitud de Karatsuba contra la clásica y objetivo en Makefile |
+| `81647b3` | Medición del umbral del caso base de Karatsuba |
+| `88ab2cf` | Borrador de la sección B del informe: Teorema Maestro, árbol de recurrencia y umbral |
+| `3489239` | Comentarios más cortos y simples en multiplicación y pruebas de correctitud |
+| `fac1805` | Corregir comentario de rellenarPotencia2: Karatsuba rellena solo al inicio |
+
+**Archivos:** `src/multiplicacion.h`, `src/multiplicacion.cpp`, `tests/test_correctitud.cpp`, `resultados/umbral.tsv`, `informe/seccion_B_recurrencia.md`, `Makefile` (objetivo `test_correctitud`).
+
+---
+
+## Juan Esteban Peña Rojas — Experimentación y análisis (rol C)
+
+> ⏳ **Pendiente — Juan Esteban Peña:** completar al terminar la parte de experimentación.
+
+### Benchmark
+⏳ `bench/benchmark.cpp`: protocolo de medición (`steady_clock`, repeticiones, consumo del resultado), tamaños 2 a 4096.
+
+### Resultados y gráfica
+⏳ `resultados/tiempos.csv` y `scripts/graficar.py` (gráfica log-log).
+
+### Informe
+⏳ Análisis experimental: montaje, tabla, gráfica, punto de cruce y comparación con la cota asintótica. Armado del documento final.
+
+**Respaldo verificable:**
+
+| Commit | Descripción |
+|---|---|
+| ⏳ | ⏳ |
+
+**Archivos:** ⏳
