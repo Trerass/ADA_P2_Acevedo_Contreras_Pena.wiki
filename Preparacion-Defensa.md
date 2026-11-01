@@ -80,7 +80,7 @@ Por debajo de 32 no conviene partir. El umbral no cambia el orden, solo la const
 
 <details><summary><b>¿Cuál es el punto de cruce?</b></summary>
 
-Con umbral 32, Karatsuba gana desde *n = 128* en la medición preliminar. Con umbral 1 no hay cruce hasta 4096. Pendiente: confirmar con el benchmark del rol C.
+Con umbral 32, Karatsuba empata con la clásica en *n = 32* y la supera desde *n = 64* (benchmark del rol C); en *n = 4096* es 3.9 veces más rápida. Con umbral 1 no hay cruce hasta 4096: sigue siendo 7.8 veces más lenta, y el cruce estimado está cerca de 5·10⁵ dígitos.
 </details>
 
 <details><summary><b>¿Cómo saben que Karatsuba está bien?</b></summary>

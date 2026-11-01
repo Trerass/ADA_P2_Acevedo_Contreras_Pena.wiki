@@ -5,8 +5,8 @@ Qué hizo cada integrante, con respaldo verificable en los commits y archivos de
 | Integrante | Rol | Commits en `main` |
 |---|---|---|
 | Jerónimo Contreras | A: base aritmética y repositorio | 5 |
-| Juan José Acevedo Otálvaro | B: algoritmos y validación | 6 |
-| Juan Esteban Peña Rojas | C: experimentación y análisis | Pendiente |
+| Juan José Acevedo Otálvaro | B: algoritmos y validación | 7 |
+| Juan Esteban Peña Rojas | C: experimentación y análisis | 1 |
 
 ---
 
@@ -83,6 +83,7 @@ Midió Karatsuba con umbrales de 1 a 512 y tamaños de 16 a 4096 dígitos (`stea
 | `88ab2cf` | Borrador de la sección B del informe: Teorema Maestro, árbol de recurrencia y umbral |
 | `3489239` | Comentarios más cortos y simples en multiplicación y pruebas de correctitud |
 | `fac1805` | Corregir comentario de rellenarPotencia2: Karatsuba rellena solo al inicio |
+| `d8a90dd` | Revisión final: README con multiplicación y estructura completa, informe.pdf regenerado y declaración de IA completa |
 
 **Archivos:** `src/multiplicacion.h`, `src/multiplicacion.cpp`, `tests/test_correctitud.cpp`, `resultados/umbral.tsv`, `informe/seccion_B_recurrencia.md`, `Makefile` (objetivo `test_correctitud`).
 
@@ -90,21 +91,25 @@ Midió Karatsuba con umbrales de 1 a 512 y tamaños de 16 a 4096 dígitos (`stea
 
 ## Juan Esteban Peña Rojas: experimentación y análisis (rol C)
 
-> **Pendiente (Juan Esteban Peña):** completar al terminar la parte de experimentación.
-
 ### Benchmark
-Pendiente: `bench/benchmark.cpp`: protocolo de medición (`steady_clock`, repeticiones, consumo del resultado), tamaños 2 a 4096.
+`bench/benchmark.cpp` mide la clásica, Karatsuba con umbral 1 y Karatsuba con umbral 32 para n = 2, 4, …, 4096 dígitos:
+- reloj `std::chrono::steady_clock`;
+- cada celda se repite hasta acumular al menos 200 ms, y se reporta la mediana de 5 ensayos;
+- el resultado se consume sumando sus dígitos en un acumulador `volatile`;
+- para cada n verifica que los tres métodos den el mismo producto.
 
-### Resultados y gráfica
-Pendiente: `resultados/tiempos.csv` y `scripts/graficar.py` (gráfica log-log).
+Agregó el objetivo `make bench` al `Makefile`.
+
+### Resultados y gráficas
+`resultados/tiempos.csv` con los tiempos medidos, y `scripts/graficar.py`, que genera `resultados/grafica_tiempos.png` (log-log con referencias n² y n^log₂3), `resultados/grafica_razon.png` y `resultados/exponentes.txt` (pendientes log-log y razones al duplicar n).
 
 ### Informe
-Pendiente: análisis experimental: montaje, tabla, gráfica, punto de cruce y comparación con la cota asintótica. Armado del documento final.
+Armó el informe final (`informe/informe.md` e `informe/informe.pdf`) y redactó el análisis experimental: montaje, tabla, gráficas, punto de cruce, comparación con la cota asintótica, conclusiones y dificultades. Documentó la medición en el README.
 
 **Respaldo verificable:**
 
 | Commit | Descripción |
 |---|---|
-| Pendiente | Pendiente |
+| `d57ca7d` | Actualización de código, informe y resultados de la práctica |
 
-**Archivos:** pendiente.
+**Archivos:** `bench/benchmark.cpp`, `scripts/graficar.py`, `resultados/tiempos.csv`, `resultados/exponentes.txt`, `resultados/grafica_tiempos.png`, `resultados/grafica_razon.png`, `informe/informe.md`, `informe/informe.pdf`, `Makefile` (objetivo `bench`), `README.md` (sección de medición).

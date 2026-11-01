@@ -11,11 +11,13 @@ src/aritmetica.h / .cpp        (A)  sumar, restar, desplazar, partir, normalizar
 src/multiplicacion.h / .cpp    (B)  multiplicacionClasica, karatsuba
 tests/test_aritmetica.cpp      (A)  61 verificaciones
 tests/test_correctitud.cpp     (B)  6 608 verificaciones
-bench/benchmark.cpp            (C)   pendiente
+bench/benchmark.cpp            (C)  medición de tiempos con steady_clock (make bench)
 resultados/umbral.tsv          (B)  medición del umbral del caso base
-resultados/tiempos.csv         (C)   pendiente
-scripts/graficar.py            (C)   pendiente
-informe/                            borradores del informe
+resultados/tiempos.csv         (C)  tiempos de la clásica y de Karatsuba (umbral 1 y 32)
+resultados/exponentes.txt      (C)  pendientes log-log y razones al duplicar n
+resultados/grafica_*.png       (C)  gráficas de tiempo y de razón
+scripts/graficar.py            (C)  genera las gráficas y exponentes.txt
+informe/informe.pdf                 informe que se entrega (fuente: informe.md)
 Makefile, README.md            (A)
 ```
 
@@ -184,5 +186,6 @@ Los números de puros nueves obligan a llevar acarreo en todas las sumas. Así s
 |---|---|---|
 | `test_aritmetica` | `OK (61 verificaciones)` | g++ 10.3.0 (TDM-GCC-64), Windows 11 · Apple clang 21, macOS |
 | `test_correctitud` | `OK (6608 verificaciones)` | Apple clang 21, macOS (Apple M4), desde un clon limpio de `main` |
+| `benchmark` | Los tres métodos dan el mismo producto en cada tamaño | g++ 13.3.0, Linux (Ubuntu 24.04) · Apple clang 21, macOS |
 
-> **Pendiente (Jerónimo o Peña):** correr `make test` en Windows con MinGW y anotar aquí el resultado de `test_correctitud`.
+Todo compila sin advertencias con `-Wall -Wextra`.

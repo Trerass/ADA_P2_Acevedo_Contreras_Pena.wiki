@@ -1,8 +1,6 @@
 # Informe Técnico: Práctica 2, algoritmo de Karatsuba
 
-> Sigue el orden que pide la Sección 6 del enunciado. Los detalles de código y las pruebas están en **[Implementación y Validación](Implementacion-y-Validacion)**, para que el informe quede en 4 a 5 páginas.
->
-> Los bloques marcados como **Pendiente** son las partes que faltan, con el nombre de quien debe completarlas.
+> El informe que se entrega es [`informe/informe.pdf`](https://github.com/Trerass/ADA_P2_Acevedo_Contreras_Pena/blob/main/informe/informe.pdf) (5 páginas). Esta página tiene el mismo contenido con más detalle y sigue el orden que pide la Sección 6 del enunciado. Los detalles de código y las pruebas están en **[Implementación y Validación](Implementacion-y-Validacion)**.
 
 ---
 
@@ -186,50 +184,56 @@ La clásica se acerca a 4 = 2² y Karatsuba a 3 = 2^(log₂3). Como ejemplo, de 
 
 ### 8.1 Montaje
 
-> **Pendiente (Juan Esteban Peña, rol C):** completar con los datos de la máquina donde se corra `bench/benchmark.cpp`.
-
 | Ítem | Valor |
 |---|---|
-| Máquina (CPU, RAM, sistema operativo) | Pendiente |
-| Compilador y versión | Pendiente |
-| Banderas | `-std=c++17 -O2` |
+| Máquina | Intel Xeon @ 2.10 GHz (1 núcleo disponible), Linux (Ubuntu 24.04) |
+| Compilador y banderas | g++ 13.3.0, `-std=c++17 -O2 -Wall -Wextra` |
 | Reloj | `std::chrono::steady_clock` (monótono, no lo afectan los cambios de hora del sistema) |
 | Tamaños | 2, 4, 8, …, 4096 dígitos |
-| Repeticiones | Se repite hasta que el tiempo total supere con holgura la resolución del reloj; se reporta el promedio por multiplicación (pendiente: indicar el criterio exacto) |
-| Consumo del resultado | Pendiente. Por ejemplo, acumular un dígito de cada producto e imprimirlo, para que el compilador no elimine el cálculo |
+| Repeticiones | Cada celda se repite hasta acumular al menos 200 ms; el tiempo es total / repeticiones. Se hacen 5 ensayos por celda y se reporta la mediana |
+| Consumo del resultado | Se suman los dígitos de cada producto en un acumulador `volatile`, para que el compilador no elimine el cálculo |
+| Verificación | Para cada *n*, la clásica, Karatsuba con umbral 1 y Karatsuba con umbral 32 deben dar el mismo producto |
 | Entradas | Números aleatorios de exactamente *n* dígitos, con semilla fija |
-| Umbral de Karatsuba | 32 dígitos (`UMBRAL_KARATSUBA`, sección 8.5) |
+| Código y datos | `bench/benchmark.cpp`, `resultados/tiempos.csv`, `scripts/graficar.py` (`make bench`) |
 
 ### 8.2 Tabla de tiempos
 
-> **Pendiente (Juan Esteban Peña, rol C):** llenar desde `resultados/tiempos.csv`, generado por `bench/benchmark.cpp`. Conviene medir Karatsuba con umbral 32 y con umbral 1 (`karatsuba(A, B, 1)`).
+Fuente: [`resultados/tiempos.csv`](https://github.com/Trerass/ADA_P2_Acevedo_Contreras_Pena/blob/main/resultados/tiempos.csv). Tiempo por multiplicación en microsegundos.
 
-| n (dígitos) | Clásica (µs) | Karatsuba, umbral 32 (µs) | Karatsuba, umbral 1 (µs) | Karatsuba / Clásica |
+| n (dígitos) | Clásica | Karatsuba, umbral 1 | Karatsuba, umbral 32 | Clásica / Karatsuba (umbral 32) |
 |---|---|---|---|---|
-| 2 | | | | |
-| 4 | | | | |
-| 8 | | | | |
-| 16 | | | | |
-| 32 | | | | |
-| 64 | | | | |
-| 128 | | | | |
-| 256 | | | | |
-| 512 | | | | |
-| 1024 | | | | |
-| 2048 | | | | |
-| 4096 | | | | |
+| 2 | 0.08 | 1.24 | 0.13 | 0.59 |
+| 4 | 0.10 | 4.75 | 0.15 | 0.67 |
+| 8 | 0.16 | 13.41 | 0.25 | 0.65 |
+| 16 | 0.55 | 46.73 | 0.62 | 0.88 |
+| 32 | 2.28 | 162.16 | 2.35 | 0.97 |
+| 64 | 10.18 | 450.25 | 8.83 | 1.15 |
+| 128 | 41.11 | 1 323.11 | 31.93 | 1.29 |
+| 256 | 181.96 | 4 095.47 | 109.94 | 1.66 |
+| 512 | 686.09 | 12 701.10 | 384.86 | 1.78 |
+| 1024 | 2 748.23 | 36 874.40 | 1 171.33 | 2.35 |
+| 2048 | 11 307.50 | 120 086.00 | 3 602.04 | 3.14 |
+| 4096 | 44 485.10 | 347 138.00 | 11 303.40 | 3.94 |
 
-### 8.3 Gráfica
+### 8.3 Gráficas
 
-> **Pendiente (Juan Esteban Peña, rol C):** gráfica de tiempo contra tamaño en escala log-log, generada por `scripts/graficar.py`. En log-log las pendientes deben acercarse a 2 para la clásica y a 1.585 para Karatsuba.
+![Tiempo por multiplicación contra tamaño, escala log-log](https://raw.githubusercontent.com/Trerass/ADA_P2_Acevedo_Contreras_Pena/main/resultados/grafica_tiempos.png)
+
+*Figura 1. Tiempo por multiplicación contra tamaño, en escala log-log. Las líneas punteadas son las referencias n² y n^log₂3, ancladas en n = 1024.*
+
+![Razón entre el tiempo de la clásica y el de Karatsuba](https://raw.githubusercontent.com/Trerass/ADA_P2_Acevedo_Contreras_Pena/main/resultados/grafica_razon.png)
+
+*Figura 2. Razón t_clásica / t_Karatsuba: por encima de 1 gana Karatsuba.*
+
+**Orden de crecimiento.** Ajustando una recta a log t contra log n para n ≥ 256 ([`resultados/exponentes.txt`](https://github.com/Trerass/ADA_P2_Acevedo_Contreras_Pena/blob/main/resultados/exponentes.txt)) se obtienen pendientes de 1.99 para la clásica (teórico 2) y 1.61 para Karatsuba con umbral 1 (teórico 1.585). Al duplicar n de 2048 a 4096, el tiempo se multiplica por 3.93 en la clásica (≈ 4 = 2²) y por 2.89 y 3.14 en Karatsuba con umbral 1 y 32 (≈ 3 = 2^log₂3). La pendiente de la versión con umbral 32 en el ajuste (1.66) queda por encima de 1.585 porque el rango incluye tamaños donde todavía pesa la clásica de las hojas; sus razones al duplicar se acercan a 3 en los tamaños mayores.
 
 ### 8.4 Punto de cruce
 
-Medición preliminar del rol B (Apple M4, Apple clang 21, `-O2`): **con umbral 32, Karatsuba supera a la clásica desde n = 128** (21.2 µs contra 28.4 µs). En n = 4096 es 5.6 veces más rápida (5 791 µs contra 32 568 µs).
+**Con umbral 32, Karatsuba empata con la clásica hacia n = 32 (razón 0.97) y la supera desde n = 64** (1.15 veces más rápida). La ventaja crece a 2.3 veces en n = 1024 y a 3.9 veces en n = 4096.
 
-Con umbral 1, el caso base de 1 dígito, **no hay punto de cruce en el rango medido**. En n = 4096 Karatsuba sigue siendo 7.7 veces más lenta (249 868 µs contra 32 568 µs). La razón entre ambas mejora unas 4/3 veces cada vez que se duplica *n*, así que el cruce estaría varias duplicaciones después de 4096.
+**Con umbral 1 (caso base de 1 dígito) no hay punto de cruce en el rango medido.** En n = 4096 Karatsuba sigue siendo 7.8 veces más lenta. Como la razón entre ambas mejora cerca de 2^(2 − 1.585) ≈ 1.33 por cada duplicación, el cruce quedaría del orden de 5·10⁵ dígitos (estimación por extrapolación, no medida).
 
-> **Pendiente (Juan Esteban Peña, rol C):** confirmar el punto de cruce con el benchmark formal y la máquina de la sección 8.1.
+La medición preliminar del umbral en un Apple M4 (sección 8.5) daba el cruce en n = 128. El valor exacto depende de la máquina; en ambas el cruce aparece dentro del rango medido y la forma de las curvas es la misma.
 
 ### 8.5 Por qué la clásica gana con números pequeños, y el umbral
 
@@ -262,31 +266,31 @@ Por eso el caso base delega en la clásica por debajo de un umbral. El enunciado
 
 Como *n₀* es constante, solo cambia la constante. La sección 7 lo confirma: con umbral 1 y con umbral 32 la razón al duplicar *n* es ≈ 3.
 
-> **Pendiente (Juan Esteban Peña, rol C):** contrastar la tabla de la sección 8.2 con la cota asintótica, es decir, ver si las pendientes de la gráfica se acercan a 2 y a 1.585.
+Las mediciones de la sección 8.2 confirman la cota asintótica: la clásica crece como n² y Karatsuba como n^log₂3, aunque con constantes mucho mayores.
 
 ## 9. Conclusiones
 
-> **Pendiente (todos).** Puntos sugeridos para desarrollar:
-> - La identidad de tres productos baja el exponente de 2 a log₂3, y los dos métodos de resolución llegan al mismo resultado por caminos distintos.
-> - Los tiempos medidos confirman las razones ≈ 4 (clásica) y ≈ 3 (Karatsuba) al duplicar *n*.
-> - La ventaja asintótica solo se ve en la práctica con un umbral bien elegido: sin él, las constantes ocultas la anulan en todo el rango medido.
-> - Pendiente: conclusión del benchmark formal (rol C).
+1. Reducir los subproblemas de 4 a 3 cambia el exponente de 2 a log₂3. El Teorema Maestro (caso 1) y el árbol de recurrencia llegan al mismo resultado, y las mediciones lo confirman: al duplicar n, el tiempo se multiplica por ≈ 4 en la clásica y por ≈ 3 en Karatsuba.
+2. La ventaja asintótica no se traduce automáticamente en velocidad. Sin umbral, Karatsuba es más lenta que la clásica en todo el rango medido. Con n₀ = 32, la versión híbrida cruza en n ≈ 64 y es unas 3.9 veces más rápida en n = 4096.
+3. Las constantes ocultas (copias y asignaciones de `std::vector`) explican la diferencia entre la complejidad asintótica y el rendimiento real.
 
 ## 10. Dificultades encontradas
 
-> **Pendiente (cada integrante agrega las suyas).**
+- *x₁ + x₀* puede tener *m + 1* dígitos. Eso obligó a que las auxiliares admitieran longitudes variables y a rellenar a potencia de 2 solo al inicio. El contrato inicial de `rellenarPotencia2` decía que había que rellenar en cada llamada recursiva; se corrigió, porque así *P₃* quedaría del tamaño del padre y se perdería Θ(n^log₂3).
+- La resta del término central debía hacerse como (P₃ − P₁) − P₂ para evitar números negativos sin implementar aritmética con signo.
+- Karatsuba con caso base de 1 dígito era más lenta que la clásica en todo el rango. Elegir el umbral exigió medirlo, no suponerlo.
+- Medir bien: con tamaños pequeños los tiempos son de décimas de microsegundo, así que hubo que repetir hasta superar 200 ms, tomar la mediana de varios ensayos y consumir el resultado para que `-O2` no elimine el cálculo.
 
-- **(B) Dónde rellenar a potencia de 2.** El contrato inicial de `rellenarPotencia2` decía que había que llamarla en cada llamada recursiva. Pero *x₁ + x₀* puede tener *m + 1* dígitos, y rellenarlo de nuevo lo lleva a 2m = n: *P₃* quedaría del tamaño del padre y se perdería Θ(n^log₂3). Se decidió rellenar una sola vez, al inicio, e igualar longitudes dentro de la recursión. El comentario del contrato se corrigió.
-- **(B) Karatsuba sin umbral era más lenta en todo el rango.** Con caso base de 1 dígito no había punto de cruce hasta 4096. Hubo que medir varios umbrales para elegir uno justificado.
-- **(A) Jerónimo Contreras:** pendiente.
-- **(C) Juan Esteban Peña:** pendiente.
+**Limitaciones.** Los tiempos del benchmark son de una sola máquina (compartida, un núcleo); el valor absoluto cambia entre equipos, pero la forma de las curvas y el orden de crecimiento no. El cruce de Karatsuba con umbral 1 es una extrapolación.
 
 ## 11. Declaración de uso de Inteligencia Artificial
+
+El grupo usó Claude (Anthropic) y ChatGPT (OpenAI) como herramientas de apoyo: para entender el enunciado y organizar el trabajo, implementar, revisar y depurar el código, escribir las pruebas y el benchmark, ejecutar y analizar las mediciones, y redactar y revisar el informe y la wiki.
 
 | Integrante | Herramienta | Para qué |
 |---|---|---|
 | Acevedo Otálvaro, Juan José | ChatGPT | Revisión del código, las pruebas y la justificación teórica del Rol B; interpretación de los resultados de las pruebas. |
 | Contreras, Jerónimo | Claude | Entender el enunciado y organizar el trabajo del grupo; revisar el repositorio; redactar la wiki; verificar y corregir errores. |
-| Peña Rojas, Juan Esteban | Pendiente | Pendiente |
+| Peña Rojas, Juan Esteban | Claude | Borrador de `bench/benchmark.cpp` y `scripts/graficar.py`, ejecución de las mediciones, borrador del informe y redacción final con un registro más formal. |
 
 Los resultados de las pruebas y las mediciones salen de ejecutar el código en los computadores de los integrantes; la IA no inventó ningún resultado. Cada integrante puede explicar el código y el informe. Detalle completo en **[Uso de Inteligencia Artificial](Uso-de-Inteligencia-Artificial)**.
