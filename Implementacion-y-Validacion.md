@@ -186,6 +186,6 @@ Los números de puros nueves obligan a llevar acarreo en todas las sumas. Así s
 |---|---|---|
 | `test_aritmetica` | `OK (61 verificaciones)` | g++ 10.3.0 (TDM-GCC-64), Windows 11 · Apple clang 21, macOS |
 | `test_correctitud` | `OK (6608 verificaciones)` | Apple clang 21, macOS (Apple M4), desde un clon limpio de `main` |
-| `benchmark` | Los tres métodos dan el mismo producto en cada tamaño | g++ 13.3.0, Linux (Ubuntu 24.04) · Apple clang 21, macOS |
+| `benchmark` | Los tres métodos dan el mismo producto en cada tamaño | g++ 13.3.0, Linux (Kali Linux) · Apple clang 21, macOS |
 
 Todo compila sin advertencias con `-Wall -Wextra`.

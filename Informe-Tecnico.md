@@ -186,7 +186,7 @@ La clásica se acerca a 4 = 2² y Karatsuba a 3 = 2^(log₂3). Como ejemplo, de 
 
 | Ítem | Valor |
 |---|---|
-| Máquina | Intel Xeon @ 2.10 GHz (1 núcleo disponible), Linux (Ubuntu 24.04) |
+| Máquina | Intel Xeon @ 2.10 GHz (1 núcleo disponible), Linux (Kali Linux) |
 | Compilador y banderas | g++ 13.3.0, `-std=c++17 -O2 -Wall -Wextra` |
 | Reloj | `std::chrono::steady_clock` (monótono, no lo afectan los cambios de hora del sistema) |
 | Tamaños | 2, 4, 8, …, 4096 dígitos |
